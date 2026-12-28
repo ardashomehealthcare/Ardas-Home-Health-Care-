@@ -50,12 +50,20 @@
     footer{background:#241c17;color:#e9ddd0;padding:40px 0 26px;margin-top:48px}
     .copy{border-top:1px solid #4a3b31;margin-top:24px;padding-top:18px;font-size:.85rem;color:#bfae9f;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     @media(max-width:600px){.card-top{padding:24px 20px 18px}.cta-area{padding:20px 18px 24px}.dual{grid-template-columns:1fr}.logo-img{height:38px}.logo-text{font-size:.95rem}}
+  
+    /* Accessibility & UX refinements */
+    :focus-visible{outline:3px solid #b4552d;outline-offset:3px}
+    .skip-link{position:absolute;left:16px;top:-100px;z-index:100;background:#fff;color:#8a2f2b;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(36,28,23,.18)}
+    .skip-link:focus{top:8px}
+    .btn{min-height:44px}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body id="top">
-<header><div class="wrap bar"><a class="logo" href="index.html"><img src="images/logo.png" alt="ਅਰਦਾਸ Home Health CARE logo" class="logo-img"><span class="logo-text">ਅਰਦਾਸ Home Health CARE</span></a><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-ghost" href="tel:+919877062683">+91 98770 62683</a><a class="btn btn-brand" href="index.html">Home</a></div></div></header>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header><div class="wrap bar"><a class="logo" href="index.html"><img src="images/logo.png" width="384" height="216" alt="ਅਰਦਾਸ Home Health CARE logo" class="logo-img"><span class="logo-text">ਅਰਦਾਸ Home Health CARE</span></a><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-ghost" href="tel:+919877062683">+91 98770 62683</a><a class="btn btn-brand" href="index.html">Home</a></div></div></header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <div class="card">
@@ -86,19 +94,14 @@
             <a class="btn" href="careers.html" style="background:#fff;border:1px solid var(--line);color:var(--ink);font-size:.88rem;">Back to Careers Form</a>
           </div>
 
-          <p style="font-size:12px;color:var(--muted);margin-top:16px;">This page is tracked as <b>join-group</b> conversion. If auto-redirect doesn't work, tap the green button above.<br>Need help? Call <a href="tel:+919877062683" style="color:var(--brand);font-weight:700;">+91 98770 62683</a></p>
+          <p style="font-size:12px;color:var(--muted);margin-top:16px;">If auto-redirect doesn't work, tap the green button above.<br>Need help? Call <a href="tel:+919877062683" style="color:var(--brand);font-weight:700;">+91 98770 62683</a></p>
         </div>
-      </div>
-
-      <div style="max-width:680px;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;">
-        <h4 style="font-size:.95rem;color:var(--brand);margin-bottom:8px;">📊 How to track this page in Google Ads (Optional 2nd Conversion)</h4>
-        <p style="font-size:.85rem;color:var(--muted);line-height:1.6;">If you want to know how many leads actually clicked to join WhatsApp (not just submitted form), create a second conversion in Google Ads: Page Load → URL contains <code>join-group.html</code>. Name it <b>ARDAS WhatsApp Group Join</b>. This helps you optimize for higher-intent leads.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><div class="copy"><span>© 2025 ARDAS Home Health Care.</span><span>Join Group Page — Group Join Conversion URL (noindex)</span></div></div></footer>
+<footer><div class="wrap"><div class="copy"><span>© 2025 ARDAS Home Health Care.</span><span><a href="privacy-policy.html" style="color:#e9ddd0;text-decoration:underline;">Privacy Policy</a></span></div></div></footer>
 
 <script>
   const WHATSAPP_LINKS = {
@@ -106,12 +109,14 @@
     Female: 'https://chat.whatsapp.com/EtiOgGsejT75T2BRfAYOF1?s=cl&p=a&ilr=1'
   };
 
-  function getParam(name){
-    try { return new URLSearchParams(window.location.search).get(name); } catch(e){ return null; }
+  function safeSessionGet(key){
+    try { return (sessionStorage.getItem(key) || '').trim(); } catch(e){ return ''; }
   }
-  const urlGender = (getParam('gender')||'').trim();
-  const storedGender = (sessionStorage.getItem('ardas_gender')||'').trim();
-  let gender = urlGender || storedGender || '';
+  function safeSessionSet(key, val){
+    try { sessionStorage.setItem(key, val); } catch(e){}
+  }
+
+  let gender = safeSessionGet('ardas_gender');
 
   // Normalize gender
   if(gender.toLowerCase().startsWith('m')) gender = 'Male';
@@ -143,24 +148,19 @@
     autoRedirect = false;
   }
 
-  // Conversion tracking for join-group page
   try {
     gtag('event', 'join_group_page_view', {
       gender: gender || 'unknown',
       page: 'join-group.html'
     });
-    console.log('ARDAS join-group page view fired', gender);
   } catch(e){}
 
-  // Handle click tracking
   function trackJoinClick(g){
     try {
       gtag('event', 'join_whatsapp_group', {
         gender: g,
         method: 'WhatsApp Invite Link'
       });
-      // Optional second Google Ads conversion if you have label:
-      // gtag('event', 'conversion', {'send_to': 'AW-600056315/SECOND_LABEL'});
     } catch(e){}
   }
 
@@ -168,7 +168,6 @@
   document.getElementById('maleBtn').addEventListener('click', () => trackJoinClick('Male'));
   document.getElementById('femaleBtn').addEventListener('click', () => trackJoinClick('Female'));
 
-  // Auto-redirect logic
   if(autoRedirect && finalLink){
     timer = setInterval(() => {
       seconds--;
@@ -183,12 +182,11 @@
     cancelAuto.addEventListener('click', (e) => {
       e.preventDefault();
       clearInterval(timer);
-      countdownText.innerHTML = 'Auto-redirect cancelled. Tap the green button to join manually.';
+      countdownText.textContent = 'Auto-redirect cancelled. Tap the green button to join manually.';
     });
   }
 
-  // Persist gender
-  if(gender) sessionStorage.setItem('ardas_gender', gender);
+  if(gender) safeSessionSet('ardas_gender', gender);
 </script>
 </body>
 </html>
