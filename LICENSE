@@ -1,0 +1,11 @@
+Copyright (c) 2026 ARDAS Home Health Care, Bathinda, Punjab, India.
+All rights reserved.
+
+This repository contains the official website content, branding, and custom code
+for ARDAS Home Health Care. No part of this repository may be copied, modified,
+redistributed, or used commercially without prior written permission from
+ARDAS Home Health Care.
+
+Third-party vendored OCR runtime assets under `assets/mcp-ocr/vendor/` remain
+governed by their respective upstream open-source licenses included in that
+directory.

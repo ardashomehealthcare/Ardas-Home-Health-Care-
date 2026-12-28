@@ -241,13 +241,20 @@
       .submit-wrap{padding:20px 18px}
       .wa-panel{margin:18px 18px 22px;padding:18px}
     }
+  
+    /* Accessibility & UX refinements */
+    :focus-visible{outline:3px solid #b4552d;outline-offset:3px}
+    .skip-link{position:absolute;left:16px;top:-100px;z-index:100;background:#fff;color:#8a2f2b;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(36,28,23,.18)}
+    .skip-link:focus{top:8px}
+    .btn{min-height:44px}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body id="top">
-
+<a class="skip-link" href="#main">Skip to main content</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="index.html"><img src="images/logo.png" alt="ਅਰਦਾਸ Home Health CARE logo" class="logo-img"><span class="logo-text">ਅਰਦਾਸ Home Health CARE</span></a>
+    <a class="logo" href="index.html"><img src="images/logo.png" width="384" height="216" alt="ਅਰਦਾਸ Home Health CARE logo" class="logo-img"><span class="logo-text">ਅਰਦਾਸ Home Health CARE</span></a>
     <nav aria-label="Primary navigation">
       <a href="index.html#services">Services</a>
       <a href="index.html#how-it-works">How It Works</a>
@@ -264,12 +271,12 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- Hero Section -->
   <section class="hero">
     <div class="wrap" style="max-width:860px;text-align:center;">
       <div class="crumbs"><a href="index.html">Home</a> / <span>Careers & Job Application</span></div>
-      <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;"><img src="images/logo.png" alt="ਅਰਦਾਸ Home Health CARE logo" style="height:64px;width:auto;aspect-ratio:auto;object-fit:contain;background:#fff;padding:4px 14px;border-radius:10px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04);"><span style="font-weight:800;font-size:1.3rem;color:var(--brand);">ਅਰਦਾਸ Home Health CARE</span></div>
+      <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;"><img src="images/logo.png" width="384" height="216" alt="ਅਰਦਾਸ Home Health CARE logo" style="height:64px;width:auto;aspect-ratio:auto;object-fit:contain;background:#fff;padding:4px 14px;border-radius:10px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04);"><span style="font-weight:800;font-size:1.3rem;color:var(--brand);">ਅਰਦਾਸ Home Health CARE</span></div>
       <span class="badge">Join Our Caregiving Team in Bathinda</span>
       <h1>Job Application Form</h1>
       <p class="lead">We are hiring compassionate, verified healthcare professionals, home nurses, patient attendants, elderly caregivers, and babysitters in Bathinda, Punjab. Apply below to receive duty assignments directly.</p>
@@ -419,7 +426,7 @@
                 <span class="block-num">02</span>
                 <h3>Verification Documents</h3>
               </div>
-              <p class="hint" style="margin-top:-8px; margin-bottom:16px;">Attach clear PDF or image files (JPG, PNG), up to 5MB each.</p>
+              <p class="hint" style="margin-top:-8px; margin-bottom:16px;">Attach clear PDF or image files (JPG, PNG), up to 5MB each. <strong>Privacy tip:</strong> You may upload a <em>masked Aadhaar</em> (showing only the last 4 digits) from <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;">myAadhaar</a> — full 12-digit number is not required for initial screening.</p>
 
               <div class="field" id="field-qual">
                 <label class="field-label" for="qual">Qualification Certificate / Nursing Diploma / Training / Experience <span class="req">*</span></label>
@@ -429,7 +436,7 @@
               </div>
 
               <div class="field" id="field-af">
-                <label class="field-label" for="af">Aadhaar Card (Front Side) <span class="req">*</span></label>
+                <label class="field-label" for="af">Aadhaar Card (Front Side — masked copy accepted) <span class="req">*</span></label>
                 <div class="file-input"><input type="file" name="aadhaar_front" id="af" accept=".pdf,.jpg,.jpeg,.png" required></div>
                 <div class="file-name" id="af-name"></div>
                 <div class="error-msg">Please upload the front of your Aadhaar card (under 5MB).</div>
@@ -470,8 +477,15 @@
               </div>
             </section>
 
-            <!-- Block 4: Submit button -->
+            <!-- Block 4: Consent & Submit button -->
             <div class="submit-wrap" data-section="4">
+              <div class="field" id="field-consent" style="margin-bottom:16px;">
+                <label for="privacyConsent" style="display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;line-height:1.5;">
+                  <input type="checkbox" id="privacyConsent" required style="margin-top:3px;min-width:18px;min-height:18px;accent-color:var(--brand);">
+                  <span>I consent to ARDAS Home Health Care storing and reviewing my application details, qualification certificate, and Aadhaar copy (stored in access-controlled Google Drive) for recruitment verification in accordance with the <a href="privacy-policy.html" style="color:var(--brand);font-weight:700;">Privacy Policy</a>. <span class="req">*</span></span>
+                </label>
+                <div class="error-msg">Please confirm your consent before submitting.</div>
+              </div>
               <button type="submit" id="submitBtn">
                 <span class="spinner" id="spinner"></span>
                 <span id="btnLabel">Submit Job Application</span>
@@ -479,7 +493,7 @@
               <div class="progress-track" id="progressTrack">
                 <div class="progress-fill" id="progressFill"></div>
               </div>
-              <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;">Your documents are transmitted securely to ARDAS recruitment coordinators.</p>
+              <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;">Your documents are transmitted over HTTPS to ARDAS recruitment coordinators. Request deletion anytime via +91 98770 62683.</p>
             </div>
           </form>
 
@@ -580,15 +594,18 @@
   const MAX_SIZE = 5 * 1024 * 1024; // 5MB
   const ACCEPTED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
 
-  const WHATSAPP_LINKS = {
-    Male: 'https://chat.whatsapp.com/GzLvQSyd2oF4CPziDs1dTZ?s=cl&p=a&ilr=1',
-    Female: 'https://chat.whatsapp.com/EtiOgGsejT75T2BRfAYOF1?s=cl&p=a&ilr=1'
-  };
-
   function showToast(message, isError, href) {
     const toast = document.getElementById('toast');
-    if (href) {
-      toast.innerHTML = '<a href="' + href + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">' + message + '</a>';
+    toast.textContent = '';
+    if (href && /^https?:\/\//i.test(href)) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.color = '#fff';
+      link.style.textDecoration = 'underline';
+      link.textContent = message;
+      toast.appendChild(link);
     } else {
       toast.textContent = message;
     }
@@ -684,6 +701,15 @@
     document.getElementById(id).addEventListener('change', validateGender);
   });
 
+  function validateConsent() {
+    const el = document.getElementById('privacyConsent');
+    const ok = !el || el.checked;
+    setFieldError('field-consent', !ok);
+    return ok;
+  }
+  const consentEl = document.getElementById('privacyConsent');
+  if (consentEl) consentEl.addEventListener('change', validateConsent);
+
   function validateAll() {
     let ok = true;
     if (document.getElementById('fullname').value.trim() === '') { setFieldError('field-fullname', true); ok = false; }
@@ -695,13 +721,15 @@
     if (!validateFile(document.getElementById('af'), 'field-af')) ok = false;
     if (!validateFile(document.getElementById('ar'), 'field-ar')) ok = false;
     if (!validateDuty()) ok = false;
+    if (!validateConsent()) ok = false;
     return ok;
   }
 
-  const getBase64 = (file) => new Promise((res) => {
+  const getBase64 = (file) => new Promise((res, rej) => {
     const reader = new FileReader();
-    reader.readAsDataURL(file);
     reader.onload = () => res({ contents: reader.result.split(',')[1], mimeType: file.type });
+    reader.onerror = () => rej(reader.error || new Error('Could not read file: ' + file.name));
+    reader.readAsDataURL(file);
   });
 
   const ENCODE_SHARE = 35;
@@ -709,20 +737,44 @@
   const progressFill = document.getElementById('progressFill');
   const label = document.getElementById('btnLabel');
 
+  // Set to true after deploying the JSON/CORS doPost update in docs/apps-script-hardening.md
+  const VERIFY_APPS_SCRIPT_RESPONSE = false;
+  const UPLOAD_TIMEOUT_MS = 45000;
+
   function setProgress(pct, text) {
     progressFill.style.width = Math.min(pct, 100) + '%';
     if (text) label.textContent = text;
   }
 
-  // Cross-origin robust transmission via fetch API
+  // Cross-origin transmission with timeout and optional server verification
   async function uploadWithProgress(url, bodyString) {
     setProgress(75, 'Submitting data...');
-    return await fetch(url, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: bodyString
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), UPLOAD_TIMEOUT_MS);
+    try {
+      const fetchOptions = {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyString,
+        signal: controller.signal
+      };
+      if (!VERIFY_APPS_SCRIPT_RESPONSE) {
+        fetchOptions.mode = 'no-cors';
+      }
+      const res = await fetch(url, fetchOptions);
+      if (VERIFY_APPS_SCRIPT_RESPONSE) {
+        if (!res.ok) throw new Error('Server returned HTTP ' + res.status);
+        const text = await res.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        if (data && (data.ok === false || data.status === 'error' || data.result === 'error')) {
+          throw new Error(data.message || data.error || 'Server rejected the application.');
+        }
+      }
+      return res;
+    } finally {
+      clearTimeout(timeoutId);
+    }
   }
 
   // Legacy panel kept for fallback but hidden - new flow uses thank-you.html redirect
@@ -762,7 +814,8 @@
       const gender = document.querySelector('input[name="gender"]:checked').value;
       const fullnameVal = document.getElementById('fullname').value.trim();
 
-      // === PAYLOAD UNCHANGED - Apps Script not affected ===
+      // Note: folderId is retained temporarily for backward compatibility with the live
+      // Apps Script; see docs/apps-script-hardening.md to move it to Script Properties.
       const payload = {
         fullname: fullnameVal,
         phone: document.getElementById('phone').value.trim(),
@@ -782,11 +835,10 @@
 
       setProgress(100, 'Done! Redirecting...');
 
-      // Store for thank-you and join-group pages
+      // Store applicant context in sessionStorage only (avoid PII in URL/analytics)
       try {
         sessionStorage.setItem('ardas_gender', gender);
         sessionStorage.setItem('ardas_name', fullnameVal);
-        // Fire lead event before redirect (GA4 + Google Ads page-view will also count)
         gtag('event', 'generate_lead', { method: 'Careers Form', gender: gender });
       } catch(err){}
 
@@ -798,12 +850,8 @@
         if (step.getAttribute('data-step') === '5') step.classList.add('active');
       });
 
-      // === NEW FLOW: Redirect to separate thank-you URL for Google Ads tracking ===
-      // This URL can be used as Page-Load Conversion in Google Ads
-      const thankYouUrl = 'thank-you.html?gender=' + encodeURIComponent(gender) + '&name=' + encodeURIComponent(fullnameVal);
-      
       setTimeout(() => {
-        window.location.href = thankYouUrl;
+        window.location.href = 'thank-you.html';
       }, 600);
 
       // Do not reset form here - thank-you page will handle next step
@@ -811,7 +859,10 @@
 
     } catch (error) {
       console.error('Submit error', error);
-      showToast('Submission error. Please check your connection and try again.', true);
+      const msg = error && error.name === 'AbortError'
+        ? 'Upload timed out. Please check your connection and try again.'
+        : 'Submission error. Please check your connection and try again.';
+      showToast(msg, true);
       spinner.style.display = 'none';
       label.textContent = 'Submit Job Application';
       btn.disabled = false;
